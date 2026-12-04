@@ -1,117 +1,53 @@
+<div align="center">
+
+<img src="d3vek.png" width="120" alt="D3vek">
+
 # D3vek
 
-![macOS 11+](https://img.shields.io/badge/macOS-11%2B-0A84FF)
-![Swift](https://img.shields.io/badge/Swift-AppKit-F05138)
-![Zależności](https://img.shields.io/badge/zależności-brak-brightgreen)
-![Licencja](https://img.shields.io/badge/licencja-MIT-blue)
+**Mały przyjaciel w rogu ekranu. Za darmo na Maca i Windowsa.**
 
-**Przyjazna maskotka na pulpit macOS.** D3vek mieszka w rogu Twojego ekranu, podąża wzrokiem za kursorem, reaguje na najechanie i kliknięcia, a gdy odejdziesz od komputera, zasypia.
+[**Pobierz na Maca**](https://github.com/TechnikTomek/D3vek/releases/latest/download/D3vek.dmg) · [**Pobierz na Windows**](https://github.com/TechnikTomek/D3vek/releases/latest/download/D3vek-Instalator.exe) · [Strona D3vka](https://techniktomek.github.io/D3vek/)
 
-Natywny Swift i AppKit. Jeden plik źródłowy, zero zależności, bez dostępu do sieci.
+<img src="img/stan3.png" width="360" alt="D3vek w trybie imprezy"> <img src="img/stan2.png" width="360" alt="Śpiący D3vek w szlafmycy">
 
-[English](README.md)
+</div>
 
-## Funkcje
+D3vek patrzy za kursorem, skacze, gdy go klikniesz, i zasypia, gdy odejdziesz od komputera.
 
-- **Patrzy za kursorem.** Jego oczy śledzą wskaźnik, a gdy nic nie robisz, rozglądają się same.
-- **Reaguje na Ciebie.** Najechanie sprawia, że podskakuje, rumieni się i uśmiecha. Kliknięcie, dwuklik i szybkie klikanie wywołują różne reakcje.
-- **Ma nastroje.** Mruga (czasem dwa razy), cieszy się, kręci mu się w głowie, a po 45 sekundach bez ruchu myszy zasypia.
-- **Można go przeciągać.** Złap go i przenieś, gdzie chcesz. Przechyla się zgodnie z ruchem.
-- **Gada.** Dymki z powitaniami i okazjonalnymi przypomnieniami o przerwie, wodzie albo prostych plecach.
-- **Menu kontekstowe.** Prawy przycisk: pogłaskaj, powiedz coś, salto, uśpij, wróć do rogu, zakończ.
-- **Nie przeszkadza.** Bez ikony w Docku, widoczny na wszystkich pulpitach, a kliknięcia poza D3vkiem trafiają do aplikacji pod spodem.
-- **Prywatny.** Brak dostępu do sieci i niczego nie zapisuje na dysku.
+## Co potrafi
+
+- **Rozmawia.** AI działa bez klucza. Możesz też podłączyć Gemini albo własne AI (Ollama, LM Studio). Do wyboru jest 5 charakterów.
+- **Pomaga.** Pomodoro, przypomnienia, ćwiczenie oddechowe, pogoda i pilnowanie baterii.
+- **Bawi się.** Gra w gwiazdki, kamień, papier, nożyce, impreza, taniec i pościg za kursorem.
+- **Ma szafę.** Za punkty kupisz mu kapelusze, kurtki, pelerynę albo koronę. Ma też 8 kolorów.
+
+Menu otwiera się prawym przyciskiem myszy na D3vku.
 
 ## Instalacja
 
-### Opcja 1: Instalator
+### Mac (macOS 11+, Apple Silicon)
 
-1. Pobierz `D3vek.dmg` z [najnowszego wydania](../../releases/latest).
-2. Otwórz plik i przeciągnij **D3vek** do **Aplikacji**.
-3. Uruchom D3vka z Launchpada.
+1. Pobierz i otwórz `D3vek.dmg`.
+2. Kliknij prawym przyciskiem „Zainstaluj D3vka” i wybierz **Otwórz**.
+3. Ustaw imię, kolor i charakter.
 
-D3vek nie jest notaryzowany przez Apple, więc przy pierwszym uruchomieniu macOS poprosi o potwierdzenie. Wejdź w **Ustawienia systemowe → Prywatność i ochrona** i wybierz **Otwórz mimo to**, albo wpisz:
+Jeśli macOS zablokuje aplikację, wejdź w **Ustawienia systemowe → Prywatność i ochrona** i kliknij **Otwórz mimo to**.
 
-```sh
-xattr -dr com.apple.quarantine /Applications/D3vek.app
-```
+### Windows 10 i 11
 
-### Opcja 2: Budowanie ze źródeł
+1. Pobierz i uruchom `D3vek-Instalator.exe`.
+2. Jeśli pojawi się ostrzeżenie, kliknij **Więcej informacji → Uruchom mimo to**.
+3. Ustaw imię, kolor i charakter.
 
-Wymaga macOS 11 lub nowszego i narzędzi Xcode Command Line Tools (`xcode-select --install`).
+Ostrzeżenia pojawiają się, bo D3vek nie ma płatnego certyfikatu Apple ani Microsoftu. Sumy SHA-256 plików są przy [wydaniu](https://github.com/TechnikTomek/D3vek/releases/latest).
 
-```sh
-git clone https://github.com/<twoja-nazwa-uzytkownika>/D3vek.git
-cd D3vek
-./zainstaluj-d3vka.command
-```
+## Prywatność
 
-Skrypt buduje `D3vek.app`, kopiuje go do `/Applications` i uruchamia. Aplikacja zbudowana na Twoim komputerze nie jest blokowana przez Gatekeepera.
-
-Żeby zbudować obraz instalatora z własnym układem okna:
-
-```sh
-./zbuduj-dmg.command
-```
-
-Żeby skompilować i uruchomić sam plik binarny:
-
-```sh
-swiftc -O d3vek.swift -o D3vek && ./D3vek
-```
-
-> `swift d3vek.swift` (tryb interpretera) może zgłaszać błędy linkowania symboli AppKit. Użyj `swiftc`.
-
-## Obsługa
-
-| Akcja | Efekt |
-| --- | --- |
-| Ruch kursora | Oczy podążają za nim |
-| Najechanie na D3vka | Podskakuje, uśmiecha się i wypuszcza serca |
-| Kliknięcie | Skok i krótkie zdanie |
-| Dwuklik | Salto |
-| Sześć szybkich kliknięć | Kręci mu się w głowie |
-| Przeciąganie | Przenosi go; przechyla się razem z ręką |
-| 45 s bez ruchu myszy | Zasypia |
-| Prawy przycisk | Menu kontekstowe |
-
-Żeby D3vek startował z systemem, dodaj `D3vek.app` w **Ustawienia systemowe → Ogólne → Rzeczy otwierane przy logowaniu**.
-
-## Jak to działa
-
-- Bezramkowe, przezroczyste `NSWindow` na poziomie floating, widoczne na wszystkich pulpitach (Spaces).
-- Okno ignoruje zdarzenia myszy wszędzie poza ciałem D3vka, więc nigdy nie blokuje aplikacji pod spodem.
-- Cały rysunek powstaje ręcznie w `NSView.draw(_:)` przez Core Graphics, napędzany timerem 60 FPS.
-- Ruch opiera się na prostym modelu sprężyny (squash and stretch) oraz płynnych animacjach mrugania, spojrzenia i obrotu.
-- Aplikacja działa z polityką aktywacji `.accessory`, więc nie ma ikony w Docku.
-
-## Struktura projektu
-
-```
-d3vek.swift                 Kod aplikacji (AppKit)
-D3vek.icns                  Ikona aplikacji
-background.png              Tło okna instalatora (1x)
-background@2x.png           Tło okna instalatora (2x)
-build-app.sh                Kompiluje i składa D3vek.app
-zainstaluj-d3vka.command    Buduje i instaluje aplikację lokalnie
-zbuduj-dmg.command          Buduje instalator D3vek.dmg
-docs/index.html             Strona projektu
-```
-
-## Podpis i notaryzacja
-
-Żeby zbudować podpisany i notaryzowany instalator z kontem Apple Developer:
-
-```sh
-D3VEK_SIGN_ID="Developer ID Application: Imię Nazwisko (TEAMID)" \
-D3VEK_NOTARY_PROFILE="d3vek" \
-./zbuduj-dmg.command
-```
-
-## Współtworzenie
-
-Zgłoszenia i pull requesty są mile widziane. Przy większych zmianach najpierw otwórz issue, żeby omówić pomysł.
+- Wiadomości do D3vka trafiają do wybranej usługi AI. Domyślnie jest to Pollinations.
+- Odpowiedzi o pogodzie i faktach korzystają z Open-Meteo i Wikipedii.
+- Z własnym AI (Ollama, LM Studio) model działa na Twoim komputerze.
+- Ustawienia, punkty i ubrania są zapisywane na Twoim komputerze.
 
 ## Licencja
 
-Udostępniane na licencji [MIT](LICENSE).
+[MIT](LICENSE)
