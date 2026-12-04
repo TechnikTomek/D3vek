@@ -124,7 +124,7 @@
   }
   .stage.night { background: linear-gradient(160deg, #1b2440, #2c3a66); }
   .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: rgba(20, 32, 43, .08); }
-  .pet-wrap { position: absolute; right: 44px; bottom: 46px; width: 200px; height: 132px; }
+  .pet-wrap { position: absolute; left: 50%; margin-left: -100px; bottom: 46px; width: 200px; height: 132px; }
   .pet {
     position: absolute; inset: 0; cursor: pointer; transform-origin: 50% 100%;
     animation: breathe 3s ease-in-out infinite;
@@ -132,36 +132,39 @@
   .pet.hop { animation: hop .6s ease-out; }
   .pet.flip { animation: flip .8s ease-in-out; transform-origin: 50% 50%; }
   .pet.dance { animation: dance .45s ease-in-out infinite; }
-  .pet .body { position: absolute; inset: 0; background: var(--pet); border-radius: 10px; transition: background .3s; }
+  .pet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .pet .body { fill: var(--pet); transition: fill .3s; }
   .pet.party .body { animation: rainbow 1.6s linear infinite; }
-  .pet .eye {
-    position: absolute; top: 21px; width: 40px; height: 58px; background: #000; border-radius: 4px;
-    transition: transform .08s linear, height .3s, top .3s; animation: blink 4.5s infinite;
-  }
-  .pet .eye.l { left: 23px; }
-  .pet .eye.r { right: 23px; }
-  .pet.sleep .eye { height: 6px; top: 58px; animation: none; }
-  .pet.dizzy .eye { background: none; animation: none; }
-  .pet.dizzy .eye::before, .pet.dizzy .eye::after {
-    content: ""; position: absolute; left: 50%; top: 50%; width: 36px; height: 7px; background: #000; border-radius: 4px;
-    transform: translate(-50%, -50%) rotate(45deg);
-  }
-  .pet.dizzy .eye::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  .pet .look { transition: transform .12s ease-out; }
+  .pet .open, .pet .cross { transform-box: fill-box; transform-origin: center; }
+  .pet .open { transition: transform .2s; animation: blink 4.5s infinite; }
+  .pet .cross { stroke: #000; stroke-width: 8; stroke-linecap: round; display: none; }
+  .pet .mouth { fill: none; stroke: #000; stroke-width: 5; stroke-linecap: round; }
+  .pet .joy { opacity: 0; transition: opacity .2s; }
+  .pet.happy .joy, .pet.party .joy, .pet.dance .joy, .pet:focus-visible .joy { opacity: 1; }
+  .pet.happy .open, .pet.party .open, .pet.dance .open { transform: scale(1.08, .84); }
+  .pet.sleep { animation-duration: 5s; }
+  .pet.sleep .open { transform: scaleY(.08); animation: none; }
+  .pet.sleep .look { transform: translateY(-10px) !important; }
+  .pet.sleep .joy { opacity: 0; }
+  .pet.dizzy .open { display: none; }
+  .pet.dizzy .cross { display: block; }
   .pet.dizzy { animation: wobble .5s ease-in-out infinite; }
-  .pet .mouth { position: absolute; left: 50%; bottom: 14px; width: 34px; height: 17px; margin-left: -17px; border: 5px solid #000; border-top: 0; border-radius: 0 0 20px 20px; opacity: 0; transition: opacity .2s; }
-  .pet.happy .mouth, .pet.party .mouth, .pet.dance .mouth { opacity: 1; }
-  .pet .shadow { position: absolute; left: 6px; right: 6px; bottom: -11px; height: 14px; background: rgba(0, 0, 0, .14); border-radius: 50%; z-index: -1; }
-  .hat { position: absolute; left: 50%; bottom: 118px; transform: translateX(-50%); font-size: 70px; line-height: 1; pointer-events: none; transition: transform .2s; }
-  .hat:empty { display: none; }
-  .cap { position: absolute; left: 22px; bottom: 116px; width: 180px; display: none; pointer-events: none; }
-  .pet.sleep .cap { display: block; }
+  .pet .look:has(.wear.on) .eye { display: none; }
+  .pet .wear, .pet .nightcap { display: none; }
+  .pet .wear.on, .pet.sleep:not(.hatted) .nightcap { display: block; }
+  .pet:focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 8px; border-radius: 12px; }
+  .pet-wrap .shadow { position: absolute; left: 5px; right: 5px; bottom: -7px; height: 14px; background: rgba(0, 0, 0, .18); border-radius: 50%; }
+  .pet-wrap:has(.hop) .shadow, .pet-wrap:has(.flip) .shadow { animation: shade .7s ease-in-out; }
+  @keyframes shade { 45% { transform: scaleX(.75); opacity: .5; } }
   .bubble {
-    position: absolute; right: 26px; bottom: 200px; max-width: 250px;
+    position: absolute; left: 50%; transform: translateX(-50%); bottom: 196px; width: max-content; max-width: 250px; text-align: center;
     background: #fff; padding: 9px 14px; border-radius: 12px;
     font-weight: 600; font-size: 14px; box-shadow: 0 3px 10px rgba(0, 0, 0, .15);
-    transition: opacity .25s; z-index: 3;
+    transition: opacity .25s, bottom .25s; z-index: 3; pointer-events: none;
   }
-  .bubble::after { content: ""; position: absolute; bottom: -8px; right: 96px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  .bubble::after { content: ""; position: absolute; bottom: -8px; left: calc(50% - 8px); border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  .stage:has(.hatted) .bubble, .stage:has(.sleep) .bubble, .stage:has(.dance) .bubble { bottom: 264px; }
   .fx { position: absolute; font-size: 22px; pointer-events: none; animation: rise 1.6s ease-out forwards; z-index: 2; }
   .fx.fall { animation: fall 2.2s linear forwards; }
   @keyframes breathe { 50% { transform: scale(1.02, .985); } }
@@ -172,14 +175,14 @@
   @keyframes rainbow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
   @keyframes blink { 0%, 95%, 100% { scale: 1 1; } 97% { scale: 1 .08; } }
   @keyframes rise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; transform: translateY(-10px) scale(1); } 100% { transform: translateY(-120px); opacity: 0; } }
-  @keyframes fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(330px) rotate(360deg); opacity: .6; } }
+  @keyframes fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(330px) rotate(360deg); opacity: 0; } }
 
   .controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 4px 4px; align-items: center; }
   .controls button { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 7px 11px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--ink); }
   .controls button:hover { border-color: var(--blue); background: var(--surface); }
   .swatches { display: flex; gap: 6px; margin-left: auto; }
-  .swatches i { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); }
-  .swatches i.on { box-shadow: 0 0 0 2px var(--ink); }
+  .controls .swatches button { padding: 0; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); }
+  .controls .swatches button.on { box-shadow: 0 0 0 2px var(--ink); }
   .demo-hint { font-size: 12.5px; color: var(--muted); padding: 2px 6px 0; }
 
   /* sekcje */
@@ -270,8 +273,6 @@
   }
   @media (max-width: 560px) {
     .features, .gallery { grid-template-columns: 1fr; }
-    .pet-wrap { right: 50%; margin-right: -100px; }
-    .bubble { right: 50%; transform: translateX(50%); }
   }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
@@ -342,18 +343,21 @@
         <div class="stage" id="stage" aria-label="Interaktywny D3vek – kliknij go!">
           <div class="bubble" id="bubble">Cześć! Kliknij mnie albo przyciski poniżej 💙</div>
           <div class="pet-wrap">
-            <div class="pet" id="pet" title="Kliknij mnie!">
-              <div class="shadow"></div>
-              <div class="body"></div>
-              <div class="eye l"></div>
-              <div class="eye r"></div>
-              <div class="mouth"></div>
-              <svg class="cap" viewBox="0 0 180 70" aria-hidden="true">
-                <path d="M20 62 Q20 10 90 10 Q130 10 150 30 L170 52 L120 40 Q100 30 160 62 Z" fill="#33408c"/>
-                <rect x="10" y="52" width="160" height="16" rx="8" fill="#f5f6ff"/>
-                <circle cx="170" cy="54" r="11" fill="#f5f6ff"/>
-              </svg>
-              <div class="hat" id="hat"></div>
+            <div class="shadow"></div>
+            <div class="pet" id="pet" role="button" tabindex="0" aria-label="Kliknij D3vka">
+              <svg viewBox="-100 -132 200 132" aria-hidden="true"><g transform="scale(1 -1)">
+                <g class="wear" data-wear="cape"><polygon points="-92 126 92 126 124 -3 -124 -3" fill="#d11a29"/><polygon points="-92 126 -110 -3 -124 -3" fill="#990d1a"/><polygon points="92 126 124 -3 110 -3" fill="#990d1a"/></g>
+                <rect class="body" x="-100" y="0" width="200" height="132" rx="10"/>
+                <g class="joy"><ellipse cx="-66" cy="34.5" rx="14" ry="6.5" fill="#ff8cb8" opacity=".75"/><ellipse cx="66" cy="34.5" rx="14" ry="6.5" fill="#ff8cb8" opacity=".75"/><path class="mouth" d="M-17 26C-10 12 10 12 17 26"/></g>
+                <g class="wear" data-wear="cape"><ellipse cx="-64" cy="123" rx="8" ry="8" fill="#ffc71f"/><ellipse cx="64" cy="123" rx="8" ry="8" fill="#ffc71f"/></g>
+                <g class="look" id="look"><g class="eye"><rect class="open" x="-76.8" y="53.3" width="39.6" height="57.6" rx="4"/><path class="cross" d="M-70 69L-44 95M-70 95L-44 69"/></g><g class="eye"><rect class="open" x="37.2" y="53.3" width="39.6" height="57.6" rx="4"/><path class="cross" d="M44 69L70 95M44 95L70 69"/></g><g class="wear" data-wear="sunglasses"><rect x="-86" y="62" width="58" height="40" rx="12" fill="#121217"/><ellipse cx="-68" cy="91" rx="8" ry="4" fill="#fff" opacity=".35"/><rect x="28" y="62" width="58" height="40" rx="12" fill="#121217"/><ellipse cx="46" cy="91" rx="8" ry="4" fill="#fff" opacity=".35"/><rect x="-30" y="88" width="60" height="6" rx="3" fill="#121217"/></g></g>
+                <g class="nightcap"><polygon points="-60 138 40 178 104 128" fill="#33408c"/><path d="M-74 136C-74 181.3 74 181.3 74 136Z" fill="#33408c"/><rect x="-78" y="126" width="156" height="16" rx="8" fill="#f7f7ff"/><ellipse cx="104" cy="128" rx="11" ry="11" fill="#f7f7ff"/></g>
+                <g class="wear" data-wear="tophat"><rect x="-40" y="138" width="80" height="64" rx="5" fill="#1a1a1f"/><rect x="-40" y="142" width="80" height="12" rx="0" fill="#cc1a26"/><ellipse cx="0" cy="137" rx="66" ry="9" fill="#1a1a1f"/></g>
+                <g class="wear" data-wear="crown"><polygon points="-58 128 58 128 64 180 32 154 0 188 -32 154 -64 180" fill="#ffc71f"/><ellipse cx="-64" cy="180" rx="6" ry="6" fill="#ffc71f"/><ellipse cx="0" cy="188" rx="6" ry="6" fill="#ffc71f"/><ellipse cx="64" cy="180" rx="6" ry="6" fill="#ffc71f"/><ellipse cx="0" cy="142" rx="7" ry="7" fill="#e61a33"/><ellipse cx="-34" cy="140" rx="5" ry="5" fill="#2666f2"/><ellipse cx="34" cy="140" rx="5" ry="5" fill="#2666f2"/></g>
+                <g class="wear" data-wear="fedora"><path d="M-44 136C-44 197.3 44 197.3 44 136Z" fill="#805433"/><rect x="-44" y="138" width="88" height="11" rx="3" fill="#4d2e1a"/><ellipse cx="0" cy="136" rx="76" ry="10" fill="#805433"/></g>
+                <g class="wear" data-wear="beanie"><path d="M-82 140C-82 209.3 82 209.3 82 140Z" fill="#e03342"/><rect x="-86" y="126" width="172" height="22" rx="10" fill="#f7f2eb"/><ellipse cx="0" cy="196" rx="15" ry="15" fill="#f7f2eb"/></g>
+                <g class="wear" data-wear="cap"><ellipse cx="60" cy="135" rx="56" ry="8" fill="#1a7338"/><path d="M-78 132C-78 198.7 78 198.7 78 132Z" fill="#299e52"/><ellipse cx="0" cy="182" rx="6" ry="4" fill="#1a7338"/></g>
+              </g></svg>
             </div>
           </div>
         </div>
@@ -603,10 +607,9 @@
     var pet = document.getElementById("pet");
     var stage = document.getElementById("stage");
     var bubble = document.getElementById("bubble");
-    var hat = document.getElementById("hat");
-    var eyes = pet.querySelectorAll(".eye");
+    var look = document.getElementById("look");
     var phrases = ["Hej! 👋", "Hihi, łaskocze!", "Pobierz mnie! 💙", "Bip bup! 🤖", "Będziemy przyjaciółmi? 💙", "Mam nową szafę! 👕", "Zagramy w gwiazdki? ⭐"];
-    var hats = ["🎩", "👑", "🤠", "🧢", "🎓", ""];
+    var hats = [["tophat", "Elegancko! 🎩"], ["crown", "Jestem królem! 👑"], ["fedora", "Jak detektyw! 🕵️"], ["beanie", "Ciepło mi w uszy! Chwila, nie mam uszu."], ["cap", "Na sportowo! 🧢"], ["sunglasses", "Ale jestem cool! 😎"], ["cape", "Super D3vek na ratunek! 🦸"], [null, "Zdjęte! 💙"]];
     var hatIndex = -1, hideTimer, modeTimer, clicks = [];
     var colors = ["#00a0ff", "#1acccc", "#33c759", "#ffcc1a", "#ff8c1a", "#f24040", "#ff73b3", "#9959f2"];
 
@@ -671,10 +674,12 @@
       dizzy: function () { mode("dizzy", 3000); say("Kręci mi się w głowie! 😵‍💫", 3000); },
       hat: function () {
         hatIndex = (hatIndex + 1) % hats.length;
-        hat.textContent = hats[hatIndex];
+        var id = hats[hatIndex][0];
+        pet.querySelectorAll(".wear").forEach(function (w) { w.classList.toggle("on", w.dataset.wear === id); });
+        pet.classList.toggle("hatted", hatIndex < 5);
         reset();
         pet.classList.add("hop");
-        say(hats[hatIndex] ? "Ładnie mi? " + hats[hatIndex] : "Zdjęte! 💙");
+        say(hats[hatIndex][1]);
       }
     };
 
@@ -684,13 +689,15 @@
 
     var sw = document.getElementById("swatches");
     colors.forEach(function (c, i) {
-      var dot = document.createElement("i");
+      var dot = document.createElement("button");
       dot.style.background = c;
-      dot.title = "Zmień kolor";
+      dot.type = "button";
+      dot.title = ["Niebieski", "Turkusowy", "Zielony", "Żółty", "Pomarańczowy", "Czerwony", "Różowy", "Fioletowy"][i];
+      dot.setAttribute("aria-label", dot.title);
       if (i === 0) dot.classList.add("on");
       dot.addEventListener("click", function () {
         document.documentElement.style.setProperty("--pet", c);
-        sw.querySelectorAll("i").forEach(function (d) { d.classList.remove("on"); });
+        sw.querySelectorAll("button").forEach(function (d) { d.classList.remove("on"); });
         dot.classList.add("on");
         reset();
         pet.classList.add("hop");
@@ -699,15 +706,26 @@
       sw.appendChild(dot);
     });
 
-    document.addEventListener("mousemove", function (e) {
+    document.addEventListener("pointermove", function (e) {
+      rest();
       var r = pet.getBoundingClientRect();
       var dx = e.clientX - (r.left + r.width / 2);
       var dy = e.clientY - (r.top + r.height * 0.4);
       var d = Math.max(Math.hypot(dx, dy), 1);
       var k = Math.min(d / 120, 1);
-      eyes.forEach(function (el) {
-        el.style.transform = "translate(" + (dx / d * k * 11).toFixed(1) + "px," + (dy / d * k * 8).toFixed(1) + "px)";
-      });
+      look.style.transform = "translate(" + (dx / d * k * 11).toFixed(1) + "px," + (-dy / d * k * 8).toFixed(1) + "px)";
+    });
+    // po 45 s bez ruchu zasypia, jak w aplikacji
+    var idle, napping = false;
+    function rest() {
+      clearTimeout(idle);
+      if (napping) { napping = false; if (pet.classList.contains("sleep")) { reset(); pet.classList.add("hop"); say("O, jesteś! 😊"); } }
+      idle = setTimeout(function () { reset(); napping = true; pet.classList.add("sleep"); stage.classList.add("night"); say("Zzz... 💤"); }, 45000);
+    }
+    rest();
+    document.addEventListener("keydown", rest);
+    pet.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pet.click(); }
     });
     pet.addEventListener("mouseenter", function () { if (!pet.classList.contains("sleep")) pet.classList.add("happy"); });
     pet.addEventListener("mouseleave", function () { pet.classList.remove("happy"); });
