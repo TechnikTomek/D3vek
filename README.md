@@ -49,6 +49,10 @@ Ostrzeżenia pojawiają się, bo D3vek nie ma płatnego certyfikatu Apple ani Mi
 - Ustawienia, punkty i ubrania są zapisywane na Twoim komputerze.
 - Mikrofon działa tylko po skrócie Ctrl+Alt+D (Mac: ⌃⌥D). Na Windowsie mowę rozpoznaje Whisper na Twoim komputerze, na Macu rozpoznawanie mowy Apple.
 
+## Nowe w wersji 1.2
+
+- Naturalniejsze głosy: domyślny głos D3vka to „Jarvis”. Usunięte głosy ze sztucznie zmienianą wysokością.
+
 ## Nowe w wersji 1.1
 
 - Domek: drzwi przy lewej krawędzi ekranu, a w środku łóżko, komputer, szafa, lodówka, radio, kwiatek i zegar.
@@ -61,4 +65,4 @@ Ostrzeżenia pojawiają się, bo D3vek nie ma płatnego certyfikatu Apple ani Mi
 [MIT](LICENSE)
 
 Emotki na Windowsie: [Twemoji](https://github.com/jdecked/twemoji), © Twitter / X i współtwórcy, licencja [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Głosy: [Piper](https://github.com/rhasspy/piper) i modele z [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices). Rozpoznawanie mowy: [whisper.cpp](https://github.com/ggml-org/whisper.cpp).
+Głosy: [Piper](https://github.com/rhasspy/piper) i modele z [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices). Głosy Jarvis i Justyna: [WitoldG/polish_piper_models](https://huggingface.co/WitoldG/polish_piper_models) (MIT). Rozpoznawanie mowy: [whisper.cpp](https://github.com/ggml-org/whisper.cpp).
