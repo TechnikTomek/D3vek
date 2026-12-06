@@ -29,7 +29,7 @@ Menu otwiera się prawym przyciskiem myszy na D3vku.
 
 1. Pobierz i otwórz `D3vek.dmg`.
 2. Kliknij prawym przyciskiem „Zainstaluj D3vka” i wybierz **Otwórz**.
-3. Ustaw imię, kolor i charakter.
+3. Ustaw imię, kolor, charakter i głos (posłuchasz próbek).
 
 Jeśli macOS zablokuje aplikację, wejdź w **Ustawienia systemowe → Prywatność i ochrona** i kliknij **Otwórz mimo to**.
 
@@ -37,7 +37,7 @@ Jeśli macOS zablokuje aplikację, wejdź w **Ustawienia systemowe → Prywatno�
 
 1. Pobierz i uruchom `D3vek-Instalator.exe`.
 2. Jeśli pojawi się ostrzeżenie, kliknij **Więcej informacji → Uruchom mimo to**.
-3. Ustaw imię, kolor i charakter.
+3. Ustaw imię, kolor, charakter i głos (posłuchasz próbek).
 
 Ostrzeżenia pojawiają się, bo D3vek nie ma płatnego certyfikatu Apple ani Microsoftu. Sumy SHA-256 plików są przy [wydaniu](https://github.com/TechnikTomek/D3vek/releases/latest).
 
@@ -47,7 +47,18 @@ Ostrzeżenia pojawiają się, bo D3vek nie ma płatnego certyfikatu Apple ani Mi
 - Odpowiedzi o pogodzie i faktach korzystają z Open-Meteo i Wikipedii.
 - Z własnym AI (Ollama, LM Studio) model działa na Twoim komputerze.
 - Ustawienia, punkty i ubrania są zapisywane na Twoim komputerze.
+- Mikrofon działa tylko po skrócie Ctrl+Alt+D (Mac: ⌃⌥D). Na Windowsie mowę rozpoznaje Whisper na Twoim komputerze, na Macu rozpoznawanie mowy Apple.
+
+## Nowe w wersji 1.1
+
+- Domek: drzwi przy lewej krawędzi ekranu, a w środku łóżko, komputer, szafa, lodówka, radio, kwiatek i zegar.
+- Szafa otwiera się kliknięciem w domku (zamiast w menu).
+- Rozmowa głosem: 5 głosów do wyboru z próbkami w instalatorze, pytanie głosem przez Ctrl+Alt+D / ⌃⌥D.
+- Kolorowe emotki na Windowsie.
 
 ## Licencja
 
 [MIT](LICENSE)
+
+Emotki na Windowsie: [Twemoji](https://github.com/jdecked/twemoji), © Twitter / X i współtwórcy, licencja [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Głosy: [Piper](https://github.com/rhasspy/piper) i modele z [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices). Rozpoznawanie mowy: [whisper.cpp](https://github.com/ggml-org/whisper.cpp).

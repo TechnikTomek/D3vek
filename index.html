@@ -202,6 +202,24 @@
   .gallery-wide { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
   .gallery-wide .shot img { aspect-ratio: auto; }
 
+  /* domek i głos */
+  .home-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: center; }
+  .home-grid img { border-radius: 18px; border: 1px solid var(--line); width: 100%; height: auto; }
+  .home-list { list-style: none; margin: 0; padding: 0; }
+  .home-list li { display: flex; gap: 12px; padding: 9px 0; border-top: 1px dashed var(--line); font-size: 15.5px; }
+  .home-list li:first-child { border-top: 0; }
+  .home-list li span { flex: none; width: 24px; text-align: center; }
+  .home-list small { display: block; color: var(--muted); font-size: 13px; }
+  .voices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 18px; }
+  .voice { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; text-align: center; }
+  section.alt .voice { background: var(--bg); }
+  .voice b { display: block; font-size: 16px; }
+  .voice small { display: block; color: var(--muted); font-size: 13px; min-height: 2.6em; }
+  .voice button { margin-top: 10px; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; padding: 8px 16px; cursor: pointer; }
+  .voice button.playing { background: var(--blue-dark); }
+  .voice-note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  @media (max-width: 900px) { .home-grid { grid-template-columns: 1fr; } .voices { grid-template-columns: 1fr 1fr; } }
+
   /* funkcje */
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .group { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
@@ -302,6 +320,7 @@
     <a class="brand" href="#"><img src="d3vek.png" alt="">D3vek</a>
     <nav>
       <a href="#galeria">Galeria</a>
+      <a href="#domek">Domek i głos</a>
       <a href="#funkcje">Co potrafi</a>
       <a href="#instalacja">Instalacja</a>
       <a href="#faq">Pytania</a>
@@ -315,18 +334,18 @@
   <div class="hero">
     <div class="wrap">
       <div>
-        <div class="pill">✨ <b>Nowość:</b> instalator z personalizacją i AI bez klucza</div>
+        <div class="pill">✨ <b>Nowość 1.1:</b> domek, rozmowa głosem i kolorowe emotki</div>
         <h1>Twój mały <span>przyjaciel</span> w rogu ekranu</h1>
-        <p class="lead">D3vek patrzy za kursorem, skacze, gdy go klikniesz, i zasypia, gdy Cię nie ma. Rozmawia z Tobą, pilnuje przerw, ma własną szafę i kilkadziesiąt zabaw.</p>
+        <p class="lead">D3vek patrzy za kursorem, skacze, gdy go klikniesz, i zasypia, gdy Cię nie ma. Rozmawia z Tobą – także głosem – pilnuje przerw, ma własny domek z szafą i kilkadziesiąt zabaw.</p>
 
         <div class="buttons" id="pobierz">
           <a class="btn" id="btn-mac" href="https://github.com/TechnikTomek/D3vek/releases/latest/download/D3vek.dmg">
             <svg><use href="#i-apple"/></svg>
-            <span>Pobierz na Maca<small>macOS 11+ · Apple Silicon · 0,5 MB</small></span>
+            <span>Pobierz na Maca<small>macOS 11+ · Apple Silicon · 0,4 MB</small></span>
           </a>
           <a class="btn" id="btn-win" href="https://github.com/TechnikTomek/D3vek/releases/latest/download/D3vek-Instalator.exe">
             <svg><use href="#i-win"/></svg>
-            <span>Pobierz na Windows<small>Windows 10 i 11 · 0,2 MB</small></span>
+            <span>Pobierz na Windows<small>Windows 10 i 11 · 1,7 MB</small></span>
           </a>
         </div>
         <p class="note" id="detected">Za darmo · bez reklam · bez zakładania konta</p>
@@ -393,6 +412,41 @@
     </div>
   </section>
 
+  <section id="domek">
+    <div class="wrap reveal">
+      <div class="eyebrow">Nowość w wersji 1.1</div>
+      <h2>D3vek ma swój domek 🏠</h2>
+      <p class="sub">Przy lewej krawędzi ekranu stoją jego drzwi. D3vek sam przez nie wychodzi i wraca, a w nocy idzie spać do łóżka. Kliknij drzwi, żeby zajrzeć do środka.</p>
+      <div class="home-grid">
+        <img src="img/domek.png" alt="Wnętrze domku D3vka: łóżko, komputer, szafa, lodówka i radio" loading="lazy" width="820" height="520">
+        <ul class="home-list">
+          <li><span>👕</span><div>Szafa<small>kliknij ją w domku, żeby przebrać D3vka</small></div></li>
+          <li><span>💻</span><div>Komputer<small>rozmowa, pytanie głosem, żarty i ciekawostki</small></div></li>
+          <li><span>🛏️</span><div>Łóżko<small>połóż go spać – zaśnie pod kołdrą</small></div></li>
+          <li><span>🧊</span><div>Lodówka i 📻 radio<small>przekąska albo taniec do muzyki</small></div></li>
+          <li><span>🪴</span><div>Kwiatek, okno i zegar<small>podlewaj kwiatek, sprawdź pogodę i godzinę</small></div></li>
+          <li><span>🚪</span><div>Drzwi przy krawędzi ekranu<small>wieczorem zapala się latarenka</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="glos">
+    <div class="wrap reveal">
+      <div class="eyebrow">Rozmowa głosem</div>
+      <h2>Zapytaj go na głos – odpowie głosem 🔊</h2>
+      <p class="sub">Naciśnij <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> na Windowsie albo <kbd>⌃</kbd>+<kbd>⌥</kbd>+<kbd>D</kbd> na Macu i powiedz pytanie. Głos wybierzesz już w instalatorze – posłuchaj próbek:</p>
+      <div class="voices">
+        <div class="voice"><b>💙 D3vek-mini</b><small>wesoły i wysoki – najbardziej „D3vkowy”</small><button data-src="glosy/mini.wav">▶ Posłuchaj</button></div>
+        <div class="voice"><b>Gosia</b><small>ciepły głos kobiecy</small><button data-src="glosy/gosia.wav">▶ Posłuchaj</button></div>
+        <div class="voice"><b>Darek</b><small>niski głos męski</small><button data-src="glosy/darek.wav">▶ Posłuchaj</button></div>
+        <div class="voice"><b>Marek</b><small>spokojny głos męski</small><button data-src="glosy/marek.wav">▶ Posłuchaj</button></div>
+        <div class="voice"><b>Mikołaj</b><small>głos lektora</small><button data-src="glosy/mikolaj.wav">▶ Posłuchaj</button></div>
+      </div>
+      <p class="voice-note">Próbki pochodzą z wersji na Windows (silnik Piper, działa na Twoim komputerze bez internetu; pytania rozpoznaje Whisper). Na Macu D3vek mówi polskimi głosami systemu macOS i rozumie Cię dzięki rozpoznawaniu mowy Apple.</p>
+    </div>
+  </section>
+
   <section id="funkcje">
     <div class="wrap reveal">
       <div class="eyebrow">Funkcje</div>
@@ -405,6 +459,7 @@
             <li><span>🤖</span><div>Rozmowa z AI<small>za darmo, bez klucza – albo Gemini / własne AI</small></div></li>
             <li><span>🌦️</span><div>Zna pogodę i fakty<small>Open-Meteo, Wikipedia, wyszukiwarka Google</small></div></li>
             <li><span>🎭</span><div>5 charakterów<small>wesoły, sarkastyczny, trener, pirat, poeta</small></div></li>
+            <li><span>🎤</span><div>Rozmowa głosem<small>pytasz na głos, odpowiada jednym z 5 głosów</small></div></li>
             <li><span>🔮</span><div>Magiczna kula<small>odpowie na każde pytanie „tak / nie”</small></div></li>
           </ul>
         </div>
@@ -432,7 +487,7 @@
           <h3><span class="ico">👕</span>Wygląd</h3>
           <ul>
             <li><span>🎨</span><div>8 kolorów</div></li>
-            <li><span>🎩</span><div>Szafa z ubraniami<small>kapelusze, kurtki puchowe, peleryna, skrzydła, korona</small></div></li>
+            <li><span>🎩</span><div>Szafa w domku<small>kapelusze, kurtki puchowe, peleryna, skrzydła, korona</small></div></li>
             <li><span>⭐</span><div>Punkty za czas razem<small>+ dzienny bonus</small></div></li>
             <li><span>📊</span><div>Poziom przyjaźni i statystyki</div></li>
           </ul>
@@ -444,7 +499,7 @@
             <li><span>🥱</span><div>Ziewa, kicha, przeciąga się, ma czkawkę</div></li>
             <li><span>😍</span><div>Serduszka w oczach przy głaskaniu</div></li>
             <li><span>💤</span><div>Zasypia w szlafmycy</div></li>
-            <li><span>🚶</span><div>Sam chodzi na spacery</div></li>
+            <li><span>🚪</span><div>Wychodzi z domku i do niego wraca<small>a w nocy śpi w swoim łóżku</small></div></li>
           </ul>
         </div>
         <div class="group">
@@ -464,14 +519,14 @@
     <div class="wrap reveal">
       <div class="eyebrow">Instalacja</div>
       <h2>Gotowe w minutę</h2>
-      <p class="sub">Instalator poprowadzi Cię krok po kroku i od razu zapyta, jak D3vek ma wyglądać i jak ma się do Ciebie zwracać.</p>
+      <p class="sub">Instalator poprowadzi Cię krok po kroku i od razu zapyta, jak D3vek ma wyglądać, jak ma się do Ciebie zwracać i jakim głosem mówić.</p>
       <div class="install">
         <div class="card" id="card-mac">
           <h3><svg><use href="#i-apple"/></svg>Mac <span class="badge" hidden>Twój system</span></h3>
           <ol class="steps">
             <li>Pobierz <a href="https://github.com/TechnikTomek/D3vek/releases/latest/download/D3vek.dmg">D3vek.dmg</a> i otwórz go.</li>
             <li>Kliknij <b>prawym przyciskiem</b> „Zainstaluj D3vka” → <b>Otwórz</b> → <b>Otwórz</b>.</li>
-            <li>Ustaw imię, kolor i charakter – i gotowe!</li>
+            <li>Ustaw imię, kolor, charakter i głos – i gotowe!</li>
           </ol>
           <div class="tip">Jeśli macOS napisze, że nie może sprawdzić aplikacji, wejdź w <b>Ustawienia systemowe → Prywatność i ochrona</b> i kliknij <b>Otwórz mimo to</b>.</div>
         </div>
@@ -480,16 +535,16 @@
           <ol class="steps">
             <li>Pobierz <a href="https://github.com/TechnikTomek/D3vek/releases/latest/download/D3vek-Instalator.exe">D3vek-Instalator.exe</a>.</li>
             <li>Kliknij go dwukrotnie.</li>
-            <li>Ustaw imię, kolor i charakter – D3vek pojawi się w rogu ekranu.</li>
+            <li>Ustaw imię, kolor, charakter i głos (posłuchasz próbek) – D3vek pojawi się w rogu ekranu.</li>
           </ol>
           <div class="tip">Jeśli pojawi się okno <b>„System Windows ochronił ten komputer”</b>, kliknij <b>Więcej informacji</b> → <b>Uruchom mimo to</b>.</div>
         </div>
       </div>
       <details class="files">
-        <summary>Wersja 1.0 i sumy kontrolne plików</summary>
+        <summary>Wersja 1.1 i sumy kontrolne plików</summary>
         <p>Suma SHA-256 pozwala sprawdzić, czy pobrany plik jest dokładnie tym z tej strony.</p>
-        <p>D3vek.dmg</p><code>3bedaec5c6502432a2bea3467a232742c0b05faf0d6ec56bb6d87a7320407e88</code>
-        <p>D3vek-Instalator.exe</p><code>00ad6cdf5d6013c05dfc7f8e8af485e18ba645e4a8a197485e814738cb608714</code>
+        <p>D3vek.dmg</p><code>5e8e91ec8127394c5051813ce2c62f2239affbc7caa68192421c805d172a4604</code>
+        <p>D3vek-Instalator.exe</p><code>e348b4c2a295585ca778b08f374850683b5783f59a25ff998f391550949bb482</code>
         <a href="https://github.com/TechnikTomek/D3vek/releases">Wszystkie wydania na GitHubie</a>
       </details>
     </div>
@@ -504,7 +559,9 @@
         <details><summary>Czemu system ostrzega przed instalacją?</summary><p>D3vek nie ma płatnego certyfikatu Apple ani Microsoftu, więc system pokazuje ostrzeżenie jak przy każdej nowej, niepodpisanej aplikacji. Wystarczy raz potwierdzić otwarcie – instrukcja jest wyżej.</p></details>
         <details><summary>Czy rozmowa z AI wymaga klucza API?</summary><p>Nie. Domyślnie D3vek korzysta z darmowego AI bez klucza. Jeśli chcesz, w Ustawieniach AI podłączysz własny klucz Gemini albo AI działające na Twoim komputerze (Ollama, LM Studio).</p></details>
         <details><summary>Co dzieje się z moimi wiadomościami?</summary><p>Wiadomości, które wyślesz D3vkowi, trafiają do wybranej usługi AI, żeby mogła odpowiedzieć. Jeśli chcesz, żeby nic nie wychodziło z komputera, wybierz „Własne AI” (Ollama). Reszta ustawień zostaje na Twoim komputerze.</p></details>
-        <details><summary>Czy D3vek spowalnia komputer?</summary><p>Nie – to mała aplikacja (ok. 100–250 KB), która rysuje tylko jedną postać w rogu ekranu.</p></details>
+        <details><summary>Czy D3vek spowalnia komputer?</summary><p>Nie – to mała aplikacja (ok. 1 MB), która rysuje tylko jedną postać w rogu ekranu. Na Windowsie wybrany głos (ok. 60 MB) i opcjonalne rozumienie mowy (60–190 MB) pobierają się raz, przy instalacji.</p></details>
+        <details><summary>Czy D3vek cały czas mnie słucha?</summary><p>Nie. Mikrofon włącza się tylko po skrócie <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> (Mac: <kbd>⌃</kbd>+<kbd>⌥</kbd>+<kbd>D</kbd>) albo po wybraniu „Zapytaj głosem” i wyłącza się, gdy skończysz mówić. Na Windowsie mowa jest rozpoznawana na Twoim komputerze. Na Macu system zapyta o zgodę na mikrofon i rozpoznawanie mowy.</p></details>
+        <details><summary>Gdzie są drzwi i jak je schować?</summary><p>Drzwi stoją przy lewej krawędzi ekranu, na dole. Kliknij je prawym przyciskiem albo użyj menu D3vka, żeby je schować lub pokazać.</p></details>
         <details><summary>Czy działa na starszych Macach z procesorem Intel?</summary><p>Obecna wersja na Maca jest przygotowana dla komputerów z procesorami Apple (M1 i nowsze). Na Windowsie działa na każdym komputerze z Windows 10 lub 11.</p></details>
         <details><summary>Jak odinstalować D3vka?</summary><p><b>Mac:</b> przenieś D3vka z folderu Aplikacje do Kosza. <b>Windows:</b> Ustawienia → Aplikacje → D3vek → Odinstaluj.</p></details>
       </div>
@@ -528,11 +585,28 @@
 <footer>
   <div class="wrap">
     <span>D3vek · mały przyjaciel w rogu ekranu 💙</span>
-    <span><a href="https://github.com/TechnikTomek/D3vek">GitHub</a> · <a href="https://github.com/TechnikTomek/D3vek/issues">Zgłoś błąd</a> · <a href="https://github.com/TechnikTomek/D3vek/blob/main/LICENSE">Licencja MIT</a> · <a href="#top">Do góry ↑</a></span>
+    <span><a href="https://github.com/TechnikTomek/D3vek">GitHub</a> · <a href="https://github.com/TechnikTomek/D3vek/issues">Zgłoś błąd</a> · <a href="https://github.com/TechnikTomek/D3vek/blob/main/LICENSE">Licencja MIT</a> · Emotki: <a href="https://github.com/jdecked/twemoji">Twemoji</a> (CC-BY 4.0) · <a href="#top">Do góry ↑</a></span>
   </div>
 </footer>
 
 <script>
+  // próbki głosów
+  (function () {
+    var audio = new Audio(), current = null;
+    function reset() { if (current) { current.classList.remove("playing"); current.textContent = "▶ Posłuchaj"; current = null; } }
+    audio.addEventListener("ended", reset);
+    document.querySelectorAll(".voice button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var same = current === b;
+        audio.pause(); reset();
+        if (same) return;
+        audio.src = b.getAttribute("data-src");
+        audio.play();
+        current = b; b.classList.add("playing"); b.textContent = "⏸ Zatrzymaj";
+      });
+    });
+  })();
+
   // wykrywanie systemu i wyróżnienie właściwego przycisku
   (function () {
     var ua = navigator.userAgent || "";
